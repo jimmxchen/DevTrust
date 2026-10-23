@@ -120,7 +120,7 @@ The `.env` file is automatically loaded by DevTrust — no shell export needed.
 | `GITHUB_TOKEN` | — | GitHub personal access token (5,000 req/hr with token, 60 without) |
 | `CACHE_DIR` | `.dev_trust_cache` | Directory for API response caching |
 | `CACHE_TTL_HOURS` | `24` | Cache expiration time |
-| `SAMPLE_SIZE` | (all) | Limit analysis to N random stargazers (use 20–200 for faster runs) |
+| `SAMPLE_SIZE` | (all) | Limit analysis to the first N returned stargazers (use 20–200 for faster runs) |
 | `OUTPUT_FORMAT` | `text` | Output format: `text`, `json`, or `markdown` |
 | `MIN_CONFIDENCE_THRESHOLD` | `0.5` | Minimum confidence for flagging (0.0–1.0) |
 | `VERBOSE` | `false` | Enable verbose logging |
@@ -201,7 +201,7 @@ Checks GitHub Events API for genuine engagement beyond starring.
 
 | Condition | Points |
 |-----------|--------|
-| No events in last 90 days | +0.40 |
+| No public events in the available 30-day window | +0.40 |
 | Only star-related activity (< 3 non-star events) | +0.30 |
 | > 90% of activity is starring (with > 5 total events) | +0.20 |
 | No meaningful activity types (no Push, PR, Issues, Create events) | +0.30 |
