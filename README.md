@@ -6,6 +6,8 @@
 
 **DevTrust** is a multi-signal analysis tool that detects fake and botted stars on GitHub repositories. It applies 8 independent detection signals to stargazer profiles and behavior patterns, then fuses them into a single trustworthiness score using a weighted confidence model.
 
+GitHub account checks are available only when the caller can access the repository's stargazer list. Otherwise, DevTrust reports anonymous star growth and leaves account legitimacy unknown. A star assessment is not a security review of repository or skill code.
+
 ---
 
 ## Table of Contents
@@ -32,7 +34,7 @@ Fake stars are a growing problem on GitHub. Bad actors purchase stars from bot f
 
 ### Step 1: Data Collection
 
-DevTrust fetches stargazers for the target repository via the GitHub API. If the stargazers listing endpoint is unavailable (e.g., token lacks `repo` scope), it falls back to the **Events API** (`/repos/{owner}/{repo}/events?event=WatchEvent`) to derive star events. After fetching, it enriches each user profile by calling `GET /users/{login}` to obtain `created_at`, `public_repos`, `followers`, `following`, `bio`, and other fields needed by the detectors.
+When GitHub permits access to a repository's stargazer list, DevTrust examines the accounts and their public activity. GitHub now restricts this list to repository admins and collaborators. For other public repositories, DevTrust uses GitHub's anonymous daily star history to describe unusual growth; it cannot assess the legitimacy of individual stargazer accounts. An unavailable account list is reported as **unknown**, not as a clean result. [GitHub access change](https://github.blog/changelog/2026-06-30-upcoming-access-restrictions-to-public-api-endpoints-and-ui-views/), [star history API](https://docs.github.com/en/rest/activity/starring)
 
 ### Step 2: Signal Detection
 
