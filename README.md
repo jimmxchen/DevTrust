@@ -523,11 +523,34 @@ devtrust info                  # Show config & rate limits
 devtrust --version             # Show version
 ```
 
+### Use DevTrust from Codex or Claude Code
+
+Install the optional local MCP server support in your DevTrust environment:
+
+```bash
+python -m pip install -e '.[mcp]'
+```
+
+Connect the server to your coding agent. The same `devtrust mcp` command serves either client over stdio:
+
+```bash
+codex mcp add devtrust -- devtrust mcp
+claude mcp add --transport stdio devtrust -- devtrust mcp
+```
+
+Set `GITHUB_TOKEN` in the environment that starts your coding agent if you want authenticated GitHub calls. A fine-grained token with repository **Metadata: read** is sufficient for the stargazer and star history endpoints; the account must also be an admin or collaborator to see stargazer identities. **Starring: read** is optional for DevTrust's cross-repo starring signal. A token does not reveal stargazer identities on arbitrary public repositories. [GitHub API permissions](https://docs.github.com/en/rest/activity/starring), [access change](https://github.blog/changelog/2026-06-30-upcoming-access-restrictions-to-public-api-endpoints-and-ui-views/)
+
+The MCP tool is named `analyze_repo`. It accepts `owner/repo`, a GitHub repo URL, or a GitHub-hosted skill URL and returns structured evidence, coverage, and limitations. For a prompt such as “Check this skill before I install it,” the agent can call the tool and summarize its result. To make checks run before GitHub installs, opt in by adding this instruction to your project's `AGENTS.md` or `CLAUDE.md`:
+
+> Before installing a GitHub repository or GitHub-hosted skill, call DevTrust's `analyze_repo` tool with its URL. Show the evidence, data coverage, and limitations. Explain that a repo star assessment does not inspect skill code. Ask me whether to continue with the installation.
+
+This instruction makes the check part of the agent's workflow; the MCP connection alone only makes the tool available. See the [Codex MCP guide](https://developers.openai.com/codex/mcp) and [Claude Code MCP guide](https://code.claude.com/docs/en/mcp) for host setup details.
+
 ---
 
 ## Output Format
 
-### Text Report
+### Text Report Excerpt
 
 ```
 ======================================================================
