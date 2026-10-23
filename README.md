@@ -453,13 +453,15 @@ Repos with trust scores below 80% are rare among popular AI/plugin projects. The
 | `khoj-ai/khoj` | 63.0% | 37.0% | medium |
 | `CowAgent` (zhayujie) | 50.7% | 49.3% | medium |
 
-These repos show timing burst + account age + commit depth flags simultaneously — a pattern consistent with genuine bot campaigns.
+These historical examples had several simultaneous flags. They were not independently verified as bot campaigns.
 
 ---
 
 ## Usage
 
-### Analyze a Repository
+### Quick Terminal Check
+
+The installed `devtrust` executable accepts a repository URL or `owner/repo` directly. GitHub URLs pointing to a skill directory are mapped to the containing repository; DevTrust checks **repo star signals**, not the skill's instructions or executable code.
 
 ```bash
 # Basic analysis (uses .env for token)
