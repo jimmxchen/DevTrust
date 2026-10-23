@@ -557,41 +557,23 @@ This instruction makes the check part of the agent's workflow; the MCP connectio
   DevTrust Analysis Report
 ======================================================================
 
-  Repository:  example/popular-repo
-  URL:         https://github.com/example/popular-repo
+  Repository:  example/skill-repo
+  URL:         https://github.com/example/skill-repo
   Language:    Python
-  Total Stars: 50,000
-  Analyzed:    200
+  Total Stars: 125
+  Accounts examined: 0
+  Data source: star_history
 
-  TRUST SCORE
-  [████████████████░░░░░░░░░░░░░░░░] 42.3% trusted
-  Estimated fake stars: 57.7%
-  Risk Level: HIGH (confidence: 65%)
-
-  DETECTION SIGNALS
-  Signal                   Confidence    Flagged  Status
-  ----------------------- ---------- ----------  ---------------
-  user_activity                  65%       130  🟡 HIGH
-  account_age                    55%       110  🟡 HIGH
-  timing_burst                   70%       140  🔴 CRITICAL
-  creation_cluster               45%        90  🟢 LOW
-  cross_repo                     30%        60  🟢 LOW
-  network_analysis               25%        50  🟢 LOW
-  commit_depth                   20%        40  🟢 LOW
-  behavioral_pattern             35%        70  🟢 LOW
-
-  TOP FLAGGED USERS
-  Username                      Score  Reason
-  -------------------------- --------  ------------------------------
-  bot_account_2847               95%  Account created <1 day before starring
-  user_abc123                    92%  Account created <7 days before starring
-  star_farmer_99                 88%  Account created <1 day before starring
-
-  RECOMMENDATIONS
-  1. Consider reviewing the flagged accounts - estimated 57.7% of stars may be fake.
-  2. A timing burst was detected - stars came in an unnaturally short window.
-  3. Many stargazers have very new accounts. Consider reviewing these accounts.
-  4. Consider using GitHub's built-in star removal features if fake stars are confirmed.
+  STAR ACCOUNT ASSESSMENT
+  Status: unknown
+  Trust score: unavailable
+  Estimated fake stars: unavailable
+  Risk Level: UNKNOWN (confidence: 0%)
+  Star growth observations:
+    - One day accounts for 30 of 40 stars (75%) in the available history.
+  Limitations:
+    - GitHub restricted access to stargazer identities.
+    - History contains daily counts only and cannot establish whether growth was organic.
 ```
 
 ### Status Thresholds
