@@ -590,10 +590,10 @@ This instruction makes the check part of the agent's workflow; the MCP connectio
 ```json
 {
   "repository": {
-    "full_name": "owner/repo",
-    "url": "https://github.com/owner/repo",
+    "full_name": "example/skill-repo",
+    "url": "https://github.com/example/skill-repo",
     "language": "Python",
-    "total_stars": 50000
+    "total_stars": 125
   },
   "trust_score": 0.423,
   "fake_star_percentage": 0.577,
