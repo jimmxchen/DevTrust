@@ -464,12 +464,26 @@ These historical examples had several simultaneous flags. They were not independ
 The installed `devtrust` executable accepts a repository URL or `owner/repo` directly. GitHub URLs pointing to a skill directory are mapped to the containing repository; DevTrust checks **repo star signals**, not the skill's instructions or executable code.
 
 ```bash
-# Basic analysis (uses .env for token)
+devtrust https://github.com/owner/repo
+devtrust https://github.com/owner/repo/tree/main/skills/example
+devtrust owner/repo --format json
+```
+
+Running `devtrust` by itself opens a paste-and-check prompt. Paste a URL, read its report, and paste another. Enter a blank line, `q`, or `exit` to leave. The bare command needs an interactive terminal; scripts should use `devtrust <url>`.
+
+Quick checks examine at most 100 accounts by default. Reports state the number examined and do not treat a partial sample as an estimate of the entire star population. An unknown account assessment or an unusual growth pattern is not a verdict about the repository's code.
+
+### Analyze a Repository with Explicit Options
+
+```bash
+# Existing command (uses .env for token when present)
 devtrust analyze owner/repo
 
 # Or use a full URL
 devtrust analyze https://github.com/owner/repo
 ```
+
+The existing `analyze` subcommand keeps its previous all-stargazers default; use `--sample` to bound the request. When GitHub does not disclose account identities, DevTrust reports anonymous star growth and marks account legitimacy unknown.
 
 ### Sample Analysis (Faster)
 
