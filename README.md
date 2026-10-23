@@ -384,7 +384,7 @@ fake_star_percentage = Σ(fake_ratio_i × effective_weight_i) / Σ(effective_wei
 trust_score = 1.0 − fake_star_percentage
 ```
 
-Signals with higher confidence have more weight. If all signals have low confidence, the score approaches 1.0 (trusted).
+Signals with higher confidence have more weight. A high score from weak or incomplete evidence does not establish that a repository's stars are legitimate; partial analyses now report an unknown repository-wide assessment.
 
 ### Risk Level Thresholds
 
@@ -406,6 +406,8 @@ This is the simple mean of all 8 signal confidences. It reflects data quality an
 ---
 
 ## Benchmarks
+
+The batch results below are historical observations from before GitHub restricted stargazer lists. They do not validate current anonymous-history checks or establish detection accuracy on arbitrary public repositories.
 
 Based on batch analysis of **100 popular GitHub repositories** for AI tools, plugins, and agent frameworks (sample=5 stargazers per repo):
 
