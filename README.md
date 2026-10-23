@@ -68,6 +68,8 @@ Each signal's contribution is weighted by both its **detector weight** (importan
 
 ### Step 4: Risk Classification
 
+These levels apply only when account data is sufficient for a repository-wide assessment. Partial samples and anonymous star history have an `unknown` account assessment and no repository-wide fake-star percentage.
+
 | Risk Level | Fake Star % | Color |
 |------------|------------|-------|
 | low | < 20% | 🟢 |
@@ -96,8 +98,8 @@ cp .env.example .env
 ```
 
 ```env
-# GitHub API token (required for repos with many stargazers)
-GITHUB_TOKEN=ghp_your_token_here
+# Optional GitHub token; set this locally and never commit a real token
+# GITHUB_TOKEN=your_fine_grained_token
 
 # Cache settings
 CACHE_DIR=.dev_trust_cache
