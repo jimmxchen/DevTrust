@@ -650,10 +650,7 @@ Caching is **strongly recommended** for batch analysis. Set `CACHE_TTL_HOURS=24`
 
 ## Historical Batch Results
 
-- **True Negatives**: 90.7% of popular AI/plugin repos score as LOW risk
-- **True Positives**: Repos with actual bot campaigns show multiple HIGH/CRITICAL signals simultaneously
-- **False Positive Rate**: ~5% (5 repos flagged as medium, typically due to viral growth patterns)
-- **Confidence**: Average 18% with sample=5 (increases to 30–50% with sample=50+)
+The original batch of popular AI/plugin repositories used five stargazers per repo. Of 97 successful analyses, 88 received a low risk label and five received a medium risk label; average detector confidence was 18%. These are **model outputs**, not measured true negative or false positive rates: the batch had no verified ground-truth labels. Partial account samples now receive an unknown repository-wide assessment, so these historical labels should not be compared with current results.
 
 ## Contributing
 

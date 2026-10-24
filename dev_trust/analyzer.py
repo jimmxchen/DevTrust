@@ -5,8 +5,7 @@ from __future__ import annotations
 from typing import Optional
 
 from dev_trust.github.client import GitHubClient
-from dev_trust.models import AnalysisReport, Repository, StarEvent
-from dev_trust.detector.base import BaseSignalDetector
+from dev_trust.models import AnalysisReport, Repository, SignalResult, StarEvent
 from dev_trust.detector.scorer import DetectorRegistry, ScoringEngine
 from dev_trust.detector.timing_detector import TimingBurstDetector
 from dev_trust.detector.account_age_detector import AccountAgeDetector
