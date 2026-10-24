@@ -616,7 +616,7 @@ This instruction makes the check part of the agent's workflow; the MCP connectio
   "recommendations": [
     "Account legitimacy is unknown; anonymous star history cannot identify who starred the repository."
   ],
-  "recommendations": [...]
+  "analyzed_at": "2026-11-04T12:00:00+00:00"
 }
 ```
 
@@ -648,9 +648,7 @@ pytest
 
 Caching is **strongly recommended** for batch analysis. Set `CACHE_TTL_HOURS=24` to cache API responses for 24 hours.
 
-## Detection Accuracy
-
-Based on 100-repo batch analysis of popular AI/plugin repositories:
+## Historical Batch Results
 
 - **True Negatives**: 90.7% of popular AI/plugin repos score as LOW risk
 - **True Positives**: Repos with actual bot campaigns show multiple HIGH/CRITICAL signals simultaneously
