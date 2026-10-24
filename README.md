@@ -595,24 +595,26 @@ This instruction makes the check part of the agent's workflow; the MCP connectio
     "language": "Python",
     "total_stars": 125
   },
-  "trust_score": 0.423,
-  "fake_star_percentage": 0.577,
-  "confidence": 0.65,
-  "risk_level": "high",
-  "analyzed_stars": 200,
-  "signals": [
-    {
-      "name": "timing_burst",
-      "confidence": 0.70,
-      "suspicious_count": 140,
-      "total_analyzed": 200,
-      "flagged_users": ["bot_1", "bot_2", ...]
-    },
-    ...
+  "trust_score": null,
+  "fake_star_percentage": null,
+  "confidence": 0.0,
+  "risk_level": "unknown",
+  "analyzed_stars": 0,
+  "data_source": "star_history",
+  "assessment_status": "unknown",
+  "coverage_count": 0,
+  "coverage_ratio": null,
+  "growth_findings": [
+    "One day accounts for 30 of 40 stars (75%) in the available history."
   ],
-  "flagged_users": [
-    ["bot_account_2847", 0.95, "Suspicious in: account_age, timing_burst"],
-    ...
+  "limitations": [
+    "GitHub restricted access to stargazer identities.",
+    "History contains daily counts only and cannot establish whether growth was organic."
+  ],
+  "signals": [],
+  "flagged_users": [],
+  "recommendations": [
+    "Account legitimacy is unknown; anonymous star history cannot identify who starred the repository."
   ],
   "recommendations": [...]
 }
