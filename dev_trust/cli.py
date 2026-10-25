@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import click
 from rich.console import Console
-from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TimeRemainingColumn
+from rich.progress import Progress, SpinnerColumn, TextColumn
 
 from dev_trust.analyzer import DevTrustAnalyzer
 from dev_trust.config import settings
@@ -17,6 +17,7 @@ from dev_trust.github.client import CacheManager
 from dev_trust.reporter import Reporter
 
 console = Console()
+error_console = Console(stderr=True)
 
 
 def parse_repo_input(repo_input: str) -> tuple[str, str]:
