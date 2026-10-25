@@ -85,28 +85,22 @@ class DevTrustAnalyzer:
             try:
                 result = detector.detect(star_events, repo_info)
                 signals.append(result)
-                status = (
-                    f"\033[91mCRITICAL\033[0m"
-                    if result.confidence_score > 0.7 and result.suspicious_count > 0
-                    else (
-                        f"\033[93mHIGH\033[0m"
-                        if result.confidence_score > 0.5 and result.suspicious_count > 0
-                        else (
-                            f"\033[92mLOW\033[0m"
-                            if result.confidence_score > 0.3 and result.suspicious_count > 0
-                            else f"\033[90mNONE\033[0m"
-                        )
-                    )
-                )
-                print(
-                    f"  [{i+1}/{len(detectors)}] {detector.name:25s} {status} "
-                    f"(flagged: {result.suspicious_count}/{result.total_analyzed})"
-                )
-            except Exception as e:
-                print(f"  [{i+1}/{len(detectors)}] {detector.name:25s} \033[90mERROR: {e}\033[0m")
+            except Exception:
+                failed_signals.append(detector.name)
                 continue
 
-        # Calculate overall score
+        if not signals:
+            return AnalysisReport(
+                repo=repository,
+                total_stars=repository.stars_count,
+                analyzed_stars=len(star_events),
+                coverage_count=len(star_events),
+                coverage_ratio=min(1.0, len(star_events) / repository.stars_count),
+                data_source="stargazers",
+                assessment_status="unknown",
+                limitations=["Account signals could not be computed."],
+            )
+
         report = self.scoring_engine.calculate_trust_score(signals)
         report.repo = repository
         report.total_stars = repository.stars_count
