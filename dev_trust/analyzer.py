@@ -51,16 +51,22 @@ class DevTrustAnalyzer:
         if repository.stars_count == 0:
             return AnalysisReport(
                 repo=repository,
-                trust_score=1.0,
-                fake_star_percentage=0.0,
-                confidence=0.0,
-                risk_level="low",
-                total_stars=repository.stars_count,
-                analyzed_stars=0,
-                recommendations=["No stars to analyze."],
+                total_stars=0,
+                data_source="none",
+                assessment_status="no_stars",
+                risk_level="unknown",
+                limitations=["This repository has no stars to assess."],
+                recommendations=["No star legitimacy assessment is available for a zero-star repository."],
             )
 
-        print(f"Analyzing {len(star_events)} stargazers with {len(self.registry.get_detectors())} signals...")
+        star_events = self.github_client.get_stargazers(owner, repo, self.sample_size)
+        unique_events: dict[str, StarEvent] = {}
+        for event in star_events:
+            unique_events.setdefault(event.user.login.lower(), event)
+        star_events = list(unique_events.values())
+
+        if not star_events:
+            return self._history_only_report(repository)
 
         # Convert star_events to serializable format for detectors
         repo_info = {
