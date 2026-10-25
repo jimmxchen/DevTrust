@@ -46,15 +46,9 @@ class DevTrustAnalyzer:
 
     def analyze_repo(self, owner: str, repo: str) -> AnalysisReport:
         """Run full analysis on a repository."""
-        # Fetch repository info
         repository = self.github_client.get_repository(owner, repo)
 
-        # Fetch stargazers
-        print(f"Fetching stargazers for {owner}/{repo}...")
-        star_events = self.github_client.get_stargazers(owner, repo, self.sample_size)
-
-        if not star_events:
-            print("No stars found for this repository.")
+        if repository.stars_count == 0:
             return AnalysisReport(
                 repo=repository,
                 trust_score=1.0,
