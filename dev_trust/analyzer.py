@@ -78,9 +78,10 @@ class DevTrustAnalyzer:
 
         # Run all detectors
         signals: list[SignalResult] = []
+        failed_signals: list[str] = []
         detectors = self.registry.get_detectors()
 
-        for i, detector in enumerate(detectors):
+        for detector in detectors:
             try:
                 result = detector.detect(star_events, repo_info)
                 signals.append(result)
