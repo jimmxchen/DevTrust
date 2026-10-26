@@ -112,9 +112,9 @@ def cli(ctx: click.Context) -> None:
 )
 @click.option(
     "--sample",
-    type=int,
+    type=click.IntRange(min=1),
     default=None,
-    help="Analyze only N random stargazers (faster, less accurate).",
+    help="Analyze up to N stargazers (faster, partial coverage).",
 )
 @click.option(
     "--min-confidence",
