@@ -21,28 +21,62 @@ error_console = Console(stderr=True)
 
 
 def parse_repo_input(repo_input: str) -> tuple[str, str]:
-    """Parse repository input as URL or owner/repo string."""
-    # Handle GitHub URLs
-    if repo_input.startswith("https://github.com/"):
-        parts = repo_input.replace("https://github.com/", "").strip("/").split("/")
-        if len(parts) >= 2:
-            return parts[0], parts[1]
+    """Return the repository named by a GitHub URL or ``owner/repo``.
 
-    # Handle owner/repo format
-    if "/" in repo_input:
-        parts = repo_input.strip("/").split("/")
-        if len(parts) == 2:
-            return parts[0], parts[1]
+    A URL to a skill directory is intentionally analyzed at repository level.
+    """
+    value = repo_input.strip()
+    if "://" in value:
+        parsed = urlsplit(value)
+        try:
+            has_port = parsed.port is not None
+        except ValueError as exc:
+            raise click.BadParameter("Invalid GitHub URL port.") from exc
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname not in {"github.com", "www.github.com"}
+            or has_port
+            or parsed.username is not None
+            or parsed.password is not None
+        ):
+            raise click.BadParameter("Use an HTTPS github.com repository URL.")
+        parts = parsed.path.strip("/").split("/")
+        if len(parts) < 2:
+            raise click.BadParameter("GitHub URL must include an owner and repository.")
+        owner, repo = parts[:2]
+    else:
+        parts = value.strip("/").split("/")
+        if len(parts) != 2:
+            raise click.BadParameter("Use 'owner/repo' or a GitHub repository URL.")
+        owner, repo = parts
 
-    raise click.BadParameter(
-        f"Invalid repository format: {repo_input}. "
-        "Use 'owner/repo' or a full GitHub URL."
-    )
+    if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?", owner):
+        raise click.BadParameter("Invalid GitHub repository owner.")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", repo) or repo in {".", ".."}:
+        raise click.BadParameter("Invalid GitHub repository name.")
+    return owner, repo
 
 
-@click.group()
+class RepoGroup(click.Group):
+    """Treat a URL or owner/repo argument as a shortcut for ``analyze``."""
+
+    def resolve_command(self, ctx: click.Context, args: list[str]):
+        if args and ("/" in args[0] or "://" in args[0]):
+            ctx.meta["quick_mode"] = True
+            command = self.get_command(ctx, "analyze")
+            assert command is not None
+            return "analyze", command, args
+        return super().resolve_command(ctx, args)
+
+
+def _is_interactive() -> bool:
+    return sys.stdin.isatty() and sys.stdout.isatty()
+
+
+@click.group(cls=RepoGroup, invoke_without_command=True)
 @click.version_option(version="1.0.0", prog_name="devtrust")
-def cli() -> None:
+@click.pass_context
+def cli(ctx: click.Context) -> None:
     """DevTrust - Uncover the truth behind GitHub stars.
 
     Analyzes GitHub repositories to detect fake/botted stars using
