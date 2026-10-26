@@ -151,6 +151,7 @@ def cli(ctx: click.Context) -> None:
 )
 @click.pass_context
 def analyze(
+    ctx: click.Context,
     repo: str,
     token: str | None,
     sample: int | None,
@@ -171,12 +172,9 @@ def analyze(
 
         devtrust analyze owner/repo --sample 100 --format json
     """
-    # Parse repo input
-    try:
-        owner, name = parse_repo_input(repo)
-    except click.BadParameter as e:
-        console.print(f"[red]Error: {e.message}[/red]")
-        sys.exit(1)
+    owner, name = parse_repo_input(repo)
+    if ctx.find_root().meta.get("quick_mode") and sample is None:
+        sample = 100
 
     # Handle cache
     if clear_cache:
