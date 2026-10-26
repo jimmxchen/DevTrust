@@ -118,7 +118,7 @@ def cli(ctx: click.Context) -> None:
 )
 @click.option(
     "--min-confidence",
-    type=float,
+    type=click.FloatRange(min=0.0, max=1.0),
     default=0.5,
     help="Minimum confidence threshold for flagging (0.0-1.0).",
 )
@@ -149,6 +149,7 @@ def cli(ctx: click.Context) -> None:
     is_flag=True,
     help="Clear the cache before running.",
 )
+@click.pass_context
 def analyze(
     repo: str,
     token: str | None,
