@@ -79,10 +79,28 @@ def _is_interactive() -> bool:
 def cli(ctx: click.Context) -> None:
     """DevTrust - Uncover the truth behind GitHub stars.
 
-    Analyzes GitHub repositories to detect fake/botted stars using
-    multiple signal detection methods.
+    Run devtrust OWNER/REPO or devtrust GITHUB_URL for a quick check.
+    Run devtrust in a terminal to paste and check several links.
+    The analyze command retains the full set of options.
     """
-    pass
+    if ctx.invoked_subcommand is not None:
+        return
+    if not _is_interactive():
+        raise click.UsageError("Provide a GitHub URL, or run devtrust in a terminal to paste one.")
+
+    click.echo("DevTrust — paste a GitHub repo or skill URL (blank, q, or exit to quit).")
+    while True:
+        try:
+            raw = click.prompt("GitHub URL or owner/repo", prompt_suffix=": ", default="", show_default=False)
+        except (click.Abort, EOFError, KeyboardInterrupt):
+            click.echo()
+            return
+        if raw.strip().lower() in {"", "q", "exit"}:
+            return
+        try:
+            ctx.invoke(analyze, repo=raw, sample=100)
+        except click.ClickException as exc:
+            exc.show()
 
 
 @cli.command()
