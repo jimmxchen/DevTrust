@@ -179,7 +179,7 @@ def analyze(
     # Handle cache
     if clear_cache:
         CacheManager(settings.cache_dir).clear()
-        console.print("[yellow]Cache cleared.[/yellow]")
+        error_console.print("[yellow]Cache cleared.[/yellow]")
 
     # Override settings from CLI flags
     settings.github_token = token or settings.github_token
@@ -190,19 +190,7 @@ def analyze(
     settings.verbose = verbose
     settings.no_cache = no_cache
 
-    # Initialize analyzer
-    try:
-        github_client = DevTrustAnalyzer(
-            github_client=None,
-            sample_size=sample,
-        ).github_client
-        analyzer = DevTrustAnalyzer(
-            github_client=github_client,
-            sample_size=sample,
-        )
-    except Exception as e:
-        console.print(f"[red]Failed to initialize: {e}[/red]")
-        sys.exit(1)
+    analyzer = DevTrustAnalyzer(sample_size=sample)
 
     # Run analysis
     try:
