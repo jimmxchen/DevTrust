@@ -194,21 +194,12 @@ def analyze(
 
     # Run analysis
     try:
-        with Progress(
-            SpinnerColumn(),
-            TextColumn("[progress.description]{task.description}"),
-            BarColumn(),
-            TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
-            TimeRemainingColumn(),
-            console=console,
-        ) as progress:
-            task = progress.add_task("Analyzing repository...", total=100)
-
-            # Phase 1: Fetch data
-            progress.update(task, completed=20, description="Fetching stargazers...")
+        if format == "json" or output:
             report = analyzer.analyze_repo(owner, name)
-
-            progress.update(task, completed=100, description="Analysis complete!")
+        else:
+            with Progress(SpinnerColumn(), TextColumn("{task.description}"), console=error_console) as progress:
+                progress.add_task("Analyzing repository...", total=None)
+                report = analyzer.analyze_repo(owner, name)
 
     except Exception as e:
         error_msg = str(e)
