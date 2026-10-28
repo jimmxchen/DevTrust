@@ -208,12 +208,10 @@ def analyze(
                 "[red]GitHub API requires authentication for this operation.[/red]\n"
                 "[yellow]Set GITHUB_TOKEN locally with a token that can access this repository.[/yellow]"
             )
-        else:
-            console.print(f"[red]Analysis failed: {e}[/red]")
         if verbose:
             import traceback
-            console.print(traceback.format_exc())
-        sys.exit(1)
+            error_console.print(traceback.format_exc())
+        raise click.ClickException(f"Analysis failed: {e}") from e
 
     # Generate report
     reporter = Reporter(report)
