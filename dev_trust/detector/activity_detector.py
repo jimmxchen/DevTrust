@@ -78,7 +78,7 @@ class UserActivityDetector(BaseSignalDetector):
         # GitHub's public Events API retains only recent events (up to 30 days).
         if activity.total_events == 0:
             score += 0.4
-            reasons.append("No events in last 90 days")
+            reasons.append("No public events in last 30 days")
 
         # Non-star activity
         non_star = activity.total_events - activity.watch_events

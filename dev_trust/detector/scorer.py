@@ -9,7 +9,6 @@ from dev_trust.github.client import GitHubClient
 
 if TYPE_CHECKING:
     from dev_trust.detector.base import BaseSignalDetector
-    from dev_trust.models import StarEvent, Repository
 
 
 class DetectorRegistry:
