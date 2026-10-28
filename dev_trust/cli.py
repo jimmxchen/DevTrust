@@ -223,9 +223,20 @@ def analyze(
         if format == "json":
             click.echo(reporter.print_json_report())
         elif format == "markdown":
-            console.print(reporter.generate_markdown_report())
+            click.echo(reporter.generate_markdown_report())
         else:
             reporter.print_text_report()
+
+
+@cli.command()
+def mcp() -> None:
+    """Run the local read-only DevTrust MCP server over stdio."""
+    from dev_trust.mcp_server import run_server
+
+    try:
+        run_server()
+    except RuntimeError as exc:
+        raise click.ClickException(str(exc)) from exc
 
 
 @cli.command()
