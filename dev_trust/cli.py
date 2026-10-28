@@ -218,10 +218,10 @@ def analyze(
 
     if output:
         reporter.save_report(Path(output), format)
-        console.print(f"[green]Report saved to {output}[/green]")
+        error_console.print(f"[green]Report saved to {output}[/green]")
     else:
         if format == "json":
-            console.print_json(reporter.print_json_report())
+            click.echo(reporter.print_json_report())
         elif format == "markdown":
             console.print(reporter.generate_markdown_report())
         else:
