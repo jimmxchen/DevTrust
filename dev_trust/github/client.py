@@ -16,7 +16,6 @@ from github import Auth, Github, GithubException, RateLimit
 from github.NamedUser import NamedUser
 from github.PaginatedList import PaginatedList
 from github.Repository import Repository as GhRepository
-from github.Stargazer import Stargazer
 from tenacity import (
     retry,
     retry_if_exception_type,
@@ -217,6 +216,12 @@ class GitHubClient:
         )
         self.cache = CacheManager(settings.cache_dir, settings.cache_ttl_hours)
         self._github: Optional[Github] = None
+        self.last_stargazer_access: str = "unknown"
+
+    def _access_cache_key(self, prefix: str) -> str:
+        """Keep identity-bearing cache entries separate across credentials."""
+        identity = hashlib.sha256(self.token.encode()).hexdigest()[:16] if self.token else "anonymous"
+        return f"{prefix}:{identity}"
 
     # ----------------------------------------------------------
     # Properties
