@@ -13,7 +13,6 @@ from typing import Optional
 
 import requests as _requests
 from github import Auth, Github, GithubException, RateLimit
-from github.Event import Event
 from github.NamedUser import NamedUser
 from github.PaginatedList import PaginatedList
 from github.Repository import Repository as GhRepository

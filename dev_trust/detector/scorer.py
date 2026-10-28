@@ -120,7 +120,9 @@ class ScoringEngine:
             confidence=avg_confidence,
             risk_level=risk_level,
             total_stars=0,
-            analyzed_stars=sum(s.total_analyzed for s in signals),
+            # Detectors often inspect the same accounts; summing their counts
+            # would misrepresent coverage. The analyzer sets the exact count.
+            analyzed_stars=max((s.total_analyzed for s in signals), default=0),
             signals=signals,
             flagged_users=flagged_list,
             recommendations=recommendations,
