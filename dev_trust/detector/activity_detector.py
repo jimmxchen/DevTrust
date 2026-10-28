@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dev_trust.detector.base import BaseSignalDetector
-from dev_trust.models import SignalResult, StarEvent
+from dev_trust.models import GitHubUser, SignalResult, StarEvent
 
 
 class UserActivityDetector(BaseSignalDetector):
@@ -75,7 +75,7 @@ class UserActivityDetector(BaseSignalDetector):
         score = 0.0
         reasons: list[str] = []
 
-        # Total events in last 90 days
+        # GitHub's public Events API retains only recent events (up to 30 days).
         if activity.total_events == 0:
             score += 0.4
             reasons.append("No events in last 90 days")
