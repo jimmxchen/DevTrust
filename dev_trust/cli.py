@@ -204,12 +204,9 @@ def analyze(
     except Exception as e:
         error_msg = str(e)
         if "401" in error_msg or "Requires authentication" in error_msg:
-            console.print(
+            error_console.print(
                 "[red]GitHub API requires authentication for this operation.[/red]\n"
-                "[yellow]Set up a token:[/yellow]\n"
-                "  1. Create a token at https://github.com/settings/tokens\n"
-                "  2. Run: [bold]export GITHUB_TOKEN=ghp_your_token[/bold]\n"
-                "  3. Or use: [bold]devtrust analyze owner/repo --token YOUR_TOKEN[/bold]"
+                "[yellow]Set GITHUB_TOKEN locally with a token that can access this repository.[/yellow]"
             )
         else:
             console.print(f"[red]Analysis failed: {e}[/red]")
