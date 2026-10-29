@@ -274,9 +274,10 @@ class GitHubClient:
                         0.0, (reset_time - datetime.now(timezone.utc)).total_seconds()
                     )
                     if settings.verbose:
-                        print(
-                            f"  Rate limit low ({rate_limit.core.remaining} remaining), "
-                            f"waiting {wait_seconds:.0f}s"
+                        logger.warning(
+                            "Rate limit low (%d remaining), waiting %.0fs",
+                            rate_limit.core.remaining,
+                            wait_seconds,
                         )
                     time.sleep(wait_seconds + 1)
 
@@ -385,7 +386,7 @@ class GitHubClient:
         Returns:
             ``Repository`` dataclass with metadata.
         """
-        cache_key = f"repo:{owner}/{repo}"
+        cache_key = self._access_cache_key(f"repo:v2:{owner}/{repo}")
         cached = self.cache.get(cache_key)
         if cached:
             return Repository(**cached)
