@@ -438,13 +438,14 @@ class GitHubClient:
             f"stargazers:v2:{owner}/{repo}:{sample_size or 'all'}"
         )
         cached = self.cache.get(cache_key)
-        if cached:
+        if cached is not None:
             result = []
             for s in cached:
                 s = dict(s)
                 user_data = s.pop("user", {})
                 s["user"] = GitHubUser(**user_data)
                 result.append(StarEvent(**s))
+            self.last_stargazer_access = "available"
             return result
 
         gh_repo: GhRepository = self._safe_call(self.github.get_repo, f"{owner}/{repo}")
