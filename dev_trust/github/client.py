@@ -420,8 +420,9 @@ class GitHubClient:
     ) -> list[StarEvent]:
         """Fetch stargazers for a repository with timestamps.
 
-        Uses PyGithub's ``get_stargazers_with_dates`` which returns a
-        paginated list. Iteration stops at ``sample_size`` if provided.
+        Uses GitHub's timestamped REST response. Iteration stops at
+        ``sample_size`` if provided. A restricted listing returns an empty
+        list and sets ``last_stargazer_access`` to ``restricted``.
 
         Args:
             owner: Repository owner.
@@ -432,7 +433,10 @@ class GitHubClient:
         Returns:
             List of ``StarEvent`` objects, one per stargazer.
         """
-        cache_key = f"stargazers:{owner}/{repo}:{sample_size or 'all'}"
+        self.last_stargazer_access = "unknown"
+        cache_key = self._access_cache_key(
+            f"stargazers:v2:{owner}/{repo}:{sample_size or 'all'}"
+        )
         cached = self.cache.get(cache_key)
         if cached:
             result = []
