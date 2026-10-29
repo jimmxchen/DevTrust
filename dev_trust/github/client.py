@@ -448,14 +448,13 @@ class GitHubClient:
             self.last_stargazer_access = "available"
             return result
 
-        gh_repo: GhRepository = self._safe_call(self.github.get_repo, f"{owner}/{repo}")
         star_events: list[StarEvent] = []
         max_count = sample_size if sample_size is not None else float("inf")
 
         # Use REST API directly with correct media type for starred_at timestamps.
         # PyGithub's get_stargazers_with_dates uses a deprecated preview header.
         api_url = f"https://api.github.com/repos/{owner}/{repo}/stargazers"
-        headers = {"Accept": "application/vnd.github.v3.star+json"}
+        headers = {"Accept": "application/vnd.github.star+json"}
         if self.token:
             headers["Authorization"] = f"token {self.token}"
         page = 1
