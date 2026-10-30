@@ -496,10 +496,15 @@ class GitHubClient:
                             repo_full_name=f"{owner}/{repo}",
                         )
                     )
+                if len(data) < 100:
+                    break
                 page += 1
         except _requests.HTTPError as exc:
-            if exc.response is not None and exc.response.status_code == 404:
-                stargazers_available = False
+            response = exc.response
+            status = response.status_code if response is not None else None
+            remaining = response.headers.get("X-RateLimit-Remaining") if response is not None else None
+            if status in (403, 404) and remaining != "0":
+                self.last_stargazer_access = "restricted"
                 logger.warning(
                     "Stargazers endpoint returned 404 for %s/%s. "
                     "Falling back to events API.",
