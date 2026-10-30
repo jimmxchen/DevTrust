@@ -476,13 +476,18 @@ class GitHubClient:
                 for item in data:
                     if len(star_events) >= max_count:
                         break
+                    if not isinstance(item, dict) or not isinstance(item.get("user"), dict):
+                        raise GitHubClientError("GitHub returned unexpected stargazer format")
                     user_data = item.get("user", {})
                     starred_at_str = item.get("starred_at")
-                    starred_at = (
-                        datetime.fromisoformat(starred_at_str.replace("Z", "+00:00"))
-                        if starred_at_str
-                        else datetime.now(timezone.utc)
-                    )
+                    if not user_data.get("login") or not starred_at_str:
+                        raise GitHubClientError("GitHub returned unexpected stargazer format")
+                    try:
+                        starred_at = datetime.fromisoformat(
+                            starred_at_str.replace("Z", "+00:00")
+                        )
+                    except (AttributeError, ValueError) as exc:
+                        raise GitHubClientError("GitHub returned invalid star timestamp") from exc
                     user = self._convert_user_from_dict(user_data)
                     star_events.append(
                         StarEvent(
