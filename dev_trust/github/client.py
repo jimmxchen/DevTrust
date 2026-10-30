@@ -506,10 +506,10 @@ class GitHubClient:
             if status in (403, 404) and remaining != "0":
                 self.last_stargazer_access = "restricted"
                 logger.warning(
-                    "Stargazers endpoint returned 404 for %s/%s. "
-                    "Falling back to events API.",
-                    owner, repo,
+                    "Stargazer identities unavailable for %s/%s (HTTP %s)",
+                    owner, repo, status,
                 )
+                return []
             else:
                 raise
 
