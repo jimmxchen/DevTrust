@@ -513,12 +513,19 @@ class GitHubClient:
             else:
                 raise
 
-        # Fallback: derive star events from the public Events API if the
-        # stargazers listing is unavailable (e.g., token lacks repo scope).
-        if not stargazers_available:
-            star_events = self._get_star_events_from_api(
-                owner, repo, max_count
-            )
+        self.last_stargazer_access = "available"
+
+        # Stargazer list responses contain minimal user objects. Fetch missing
+        # public profile fields before running account-based detectors.
+        missing_logins = list(dict.fromkeys(
+            se.user.login for se in star_events if se.user.created_at is None
+        ))
+        enriched = self.get_users_batch(missing_logins) if missing_logins else {}
+        for se in star_events:
+            if se.user.login in enriched and enriched[se.user.login].created_at:
+                se.user = enriched[se.user.login]
+            if se.user.created_at:
+                se.user.account_age_days = (se.starred_at - se.user.created_at).days
 
         # Serialize for cache (strip non-serializable fields if any)
         cache_data = [
@@ -532,6 +539,38 @@ class GitHubClient:
         self.cache.set(cache_key, cache_data)
 
         return star_events
+
+    def get_star_history(self, owner: str, repo: str) -> list[dict]:
+        """Fetch anonymous daily star counts from GitHub's history endpoint."""
+        cache_key = self._access_cache_key(f"star_history:v1:{owner}/{repo}")
+        cached = self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        headers = {"Accept": "application/vnd.github+json"}
+        if self.token:
+            headers["Authorization"] = f"Bearer {self.token}"
+        response = self._safe_call(
+            _requests.get,
+            f"https://api.github.com/repos/{owner}/{repo}/stargazers/history",
+            headers=headers,
+            params={"per_page": 30, "page": 1},
+            timeout=30,
+        )
+        response.raise_for_status()
+        data = response.json()
+        if not isinstance(data, list) or not data:
+            raise GitHubClientError("GitHub returned malformed star history")
+        for week in data:
+            days = week.get("days") if isinstance(week, dict) else None
+            if (
+                not isinstance(days, list)
+                or len(days) != 7
+                or any(type(day) is not int or day < 0 for day in days)
+            ):
+                raise GitHubClientError("GitHub returned malformed star history")
+        self.cache.set(cache_key, data)
+        return data
 
     def _get_star_events_from_api(
         self, owner: str, repo: str, max_count: float
