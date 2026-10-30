@@ -456,9 +456,8 @@ class GitHubClient:
         api_url = f"https://api.github.com/repos/{owner}/{repo}/stargazers"
         headers = {"Accept": "application/vnd.github.star+json"}
         if self.token:
-            headers["Authorization"] = f"token {self.token}"
+            headers["Authorization"] = f"Bearer {self.token}"
         page = 1
-        stargazers_available = True
 
         try:
             while len(star_events) < max_count:
