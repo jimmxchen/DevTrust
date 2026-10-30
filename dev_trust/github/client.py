@@ -733,7 +733,7 @@ class GitHubClient:
     # User Activity Methods
     # ----------------------------------------------------------
 
-    def get_user_events(self, login: str, days: int = 90) -> UserActivity:
+    def get_user_events(self, login: str, days: int = 30) -> UserActivity:
         """Fetch user events for the last N days via the Events API.
 
         Retrieves the user's public events (paginated, up to GitHub's
@@ -743,7 +743,7 @@ class GitHubClient:
 
         Args:
             login: GitHub username.
-            days: Number of days to look back (default 90).
+            days: Number of days to look back (default 30, GitHub's public event window).
 
         Returns:
             ``UserActivity`` dataclass with event counts and samples.
