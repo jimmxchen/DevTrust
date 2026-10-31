@@ -804,7 +804,9 @@ class GitHubClient:
             return activity
 
         except GithubException:
-            return UserActivity(user_login=login)
+            # An inaccessible activity feed is missing evidence, not zero
+            # activity. Detectors skip this user when the fetch fails.
+            raise
 
     def get_user_starred_repos(self, login: str, limit: int = 30) -> list[str]:
         """Get a sample of repositories starred by a user.
@@ -850,7 +852,9 @@ class GitHubClient:
             self.cache.set(cache_key, starred)
             return starred
         except Exception:
-            return []
+            # A failed lookup is not evidence that the user starred no repos.
+            # Let the analyzer omit the signal rather than score empty data.
+            raise
 
     # ----------------------------------------------------------
     # Rate Limit Info
