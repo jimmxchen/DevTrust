@@ -70,8 +70,11 @@ class Reporter:
 
         # Signal breakdown
         print(f"  {bold}DETECTION SIGNALS{reset}")
-        print(f"  {'Signal':<25} {'Confidence':>10} {'Flagged':>10}  {'Status'}")
-        print(f"  {'-'*25} {'-'*10} {'-'*10}  {'-'*15}")
+        if r.signals:
+            print(f"  {'Signal':<25} {'Confidence':>10} {'Flagged':>10}  {'Status'}")
+            print(f"  {'-'*25} {'-'*10} {'-'*10}  {'-'*15}")
+        else:
+            print("  No account signals available.")
 
         for signal in r.signals:
             pct = signal.confidence_score * 100
