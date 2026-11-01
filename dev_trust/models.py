@@ -105,9 +105,15 @@ class AnalysisReport:
     trust_score: Optional[float] = None  # None when the evidence cannot support a score
     fake_star_percentage: Optional[float] = None  # None for partial or unavailable data
     confidence: float = 0.0  # Confidence in this estimate
-    risk_level: str = "low"  # low, medium, high, critical
+    risk_level: str = "unknown"  # low, medium, high, critical, unknown
     total_stars: int = 0
     analyzed_stars: int = 0
+    data_source: str = "none"  # stargazers, star_history, none
+    assessment_status: str = "unknown"  # assessed, partial, unknown, no_stars
+    coverage_count: int = 0
+    coverage_ratio: Optional[float] = None
+    growth_findings: list[str] = field(default_factory=list)
+    limitations: list[str] = field(default_factory=list)
     signals: list[SignalResult] = field(default_factory=list)
     flagged_users: list[tuple[str, float, str]] = field(default_factory=list)  # (login, score, reason)
     recommendations: list[str] = field(default_factory=list)
