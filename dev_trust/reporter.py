@@ -138,6 +138,12 @@ class Reporter:
             "confidence": round(r.confidence, 4),
             "risk_level": r.risk_level,
             "analyzed_stars": r.analyzed_stars,
+            "data_source": r.data_source,
+            "assessment_status": r.assessment_status,
+            "coverage_count": r.coverage_count,
+            "coverage_ratio": round(r.coverage_ratio, 4) if r.coverage_ratio is not None else None,
+            "growth_findings": r.growth_findings,
+            "limitations": r.limitations,
             "signals": [
                 {
                     "name": s.name,
