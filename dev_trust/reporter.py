@@ -123,8 +123,8 @@ class Reporter:
         print(f"{'='*70}")
         print()
 
-    def print_json_report(self) -> str:
-        """Generate JSON report."""
+    def to_dict(self) -> dict:
+        """Return a JSON-compatible report for CLI and MCP consumers."""
         r = self.report
         data = {
             "repository": {
