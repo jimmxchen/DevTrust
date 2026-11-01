@@ -102,8 +102,8 @@ class AnalysisReport:
     """Complete analysis report for a repository."""
 
     repo: Optional[Repository] = None
-    trust_score: float = 1.0  # 0.0 = completely untrusted, 1.0 = fully trusted
-    fake_star_percentage: float = 0.0  # Estimated % of fake stars
+    trust_score: Optional[float] = None  # None when the evidence cannot support a score
+    fake_star_percentage: Optional[float] = None  # None for partial or unavailable data
     confidence: float = 0.0  # Confidence in this estimate
     risk_level: str = "low"  # low, medium, high, critical
     total_stars: int = 0
