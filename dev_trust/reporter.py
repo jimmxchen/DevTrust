@@ -58,6 +58,14 @@ class Reporter:
             f"  Risk Level: {risk_color}{bold}{r.risk_level.upper()}{reset} "
             f"(confidence: {r.confidence*100:.0f}%)"
         )
+        if r.growth_findings:
+            print("  Star growth observations:")
+            for finding in r.growth_findings:
+                print(f"    - {finding}")
+        if r.limitations:
+            print("  Limitations:")
+            for limitation in r.limitations:
+                print(f"    - {limitation}")
         print()
 
         # Signal breakdown
