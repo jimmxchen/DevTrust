@@ -33,23 +33,27 @@ class Reporter:
         print(f"  URL:         {r.repo.html_url}")
         print(f"  Language:    {r.repo.language or 'N/A'}")
         print(f"  Total Stars: {r.repo.stars_count:,}")
-        print(f"  Analyzed:    {r.analyzed_stars:,}")
+        print(f"  Accounts examined: {r.analyzed_stars:,}")
+        print(f"  Data source: {r.data_source}")
+        if r.coverage_ratio is not None:
+            print(f"  Account coverage: {r.coverage_ratio*100:.1f}%")
         print()
 
         # Trust score
-        print(f"  {bold}TRUST SCORE{reset}")
-        trust_pct = r.trust_score * 100
-        fake_pct = r.fake_star_percentage * 100
-        bar_length = 30
-        filled = int(bar_length * r.trust_score)
-
-        bar = (
-            f"{'█' * filled}"
-            f"{'░' * (bar_length - filled)}"
-        )
-
-        print(f"  [{bar}] {trust_pct:.1f}% trusted")
-        print(f"  Estimated fake stars: {fake_pct:.1f}%")
+        print(f"  {bold}STAR ACCOUNT ASSESSMENT{reset}")
+        print(f"  Status: {r.assessment_status}")
+        if r.trust_score is not None:
+            trust_pct = r.trust_score * 100
+            bar_length = 30
+            filled = int(bar_length * r.trust_score)
+            bar = f"{'█' * filled}{'░' * (bar_length - filled)}"
+            print(f"  [{bar}] {trust_pct:.1f}% trust score")
+        else:
+            print("  Trust score: unavailable")
+        if r.fake_star_percentage is not None:
+            print(f"  Estimated fake stars: {r.fake_star_percentage*100:.1f}%")
+        else:
+            print("  Estimated fake stars: unavailable")
         print(
             f"  Risk Level: {risk_color}{bold}{r.risk_level.upper()}{reset} "
             f"(confidence: {r.confidence*100:.0f}%)"
