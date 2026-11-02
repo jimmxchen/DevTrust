@@ -182,7 +182,7 @@ class Reporter:
         if r.coverage_ratio is not None:
             lines.append(f"**Account coverage:** {r.coverage_ratio*100:.1f}%")
         lines.append("")
-        lines.append("## Trust Score")
+        lines.append("## Star Account Assessment")
         lines.append("")
         lines.append(f"**Trust Score:** {r.trust_score*100:.1f}%")
         lines.append(f"**Estimated Fake Stars:** {r.fake_star_percentage*100:.1f}%")
