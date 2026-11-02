@@ -161,7 +161,11 @@ class Reporter:
             "recommendations": r.recommendations,
             "analyzed_at": r.analyzed_at.isoformat(),
         }
-        return json.dumps(data, indent=2)
+        return data
+
+    def print_json_report(self) -> str:
+        """Generate JSON report."""
+        return json.dumps(self.to_dict(), indent=2)
 
     def generate_markdown_report(self) -> str:
         """Generate a Markdown report."""
