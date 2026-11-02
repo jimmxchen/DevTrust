@@ -177,7 +177,10 @@ class Reporter:
         lines.append(f"**Repository:** [{r.repo.full_name}]({r.repo.html_url})")
         lines.append(f"**Language:** {r.repo.language or 'N/A'}")
         lines.append(f"**Total Stars:** {r.repo.stars_count:,}")
-        lines.append(f"**Analyzed:** {r.analyzed_stars:,}")
+        lines.append(f"**Accounts examined:** {r.analyzed_stars:,}")
+        lines.append(f"**Data source:** {r.data_source}")
+        if r.coverage_ratio is not None:
+            lines.append(f"**Account coverage:** {r.coverage_ratio*100:.1f}%")
         lines.append("")
         lines.append("## Trust Score")
         lines.append("")
