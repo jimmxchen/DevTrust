@@ -190,6 +190,18 @@ class Reporter:
         lines.append(f"**Risk Level:** {r.risk_level.upper()} (confidence: {r.confidence*100:.0f}%)")
         lines.append("")
 
+        if r.growth_findings:
+            lines.append("## Star Growth Observations")
+            lines.append("")
+            lines.extend(f"- {finding}" for finding in r.growth_findings)
+            lines.append("")
+
+        if r.limitations:
+            lines.append("## Limitations")
+            lines.append("")
+            lines.extend(f"- {limitation}" for limitation in r.limitations)
+            lines.append("")
+
         lines.append("## Signal Breakdown")
         lines.append("")
         lines.append("| Signal | Confidence | Flagged | Status |")
