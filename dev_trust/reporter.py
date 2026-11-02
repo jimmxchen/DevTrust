@@ -184,8 +184,9 @@ class Reporter:
         lines.append("")
         lines.append("## Star Account Assessment")
         lines.append("")
-        lines.append(f"**Trust Score:** {r.trust_score*100:.1f}%")
-        lines.append(f"**Estimated Fake Stars:** {r.fake_star_percentage*100:.1f}%")
+        lines.append(f"**Status:** {r.assessment_status}")
+        lines.append(f"**Trust Score:** {r.trust_score*100:.1f}%" if r.trust_score is not None else "**Trust Score:** unavailable")
+        lines.append(f"**Estimated Fake Stars:** {r.fake_star_percentage*100:.1f}%" if r.fake_star_percentage is not None else "**Estimated Fake Stars:** unavailable")
         lines.append(f"**Risk Level:** {r.risk_level.upper()} (confidence: {r.confidence*100:.0f}%)")
         lines.append("")
 
