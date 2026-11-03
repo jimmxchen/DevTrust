@@ -859,7 +859,7 @@ class TestEdgeCases:
 
     # --- GitHubClient tests ---
 
-    def test_client_no_auth(self):
+    def test_client_no_auth(self, monkeypatch):
         """Test client without authentication."""
         client = GitHubClient(token=None)
         assert client.is_authenticated is False
