@@ -204,8 +204,11 @@ class Reporter:
 
         lines.append("## Signal Breakdown")
         lines.append("")
-        lines.append("| Signal | Confidence | Flagged | Status |")
-        lines.append("|--------|-----------|---------|--------|")
+        if r.signals:
+            lines.append("| Signal | Confidence | Flagged | Status |")
+            lines.append("|--------|-----------|---------|--------|")
+        else:
+            lines.append("No account signals available.")
 
         for signal in r.signals:
             status = (
