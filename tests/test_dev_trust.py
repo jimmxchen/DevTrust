@@ -547,7 +547,8 @@ class TestIntegration:
         assert report.total_stars == 1000
         assert report.analyzed_stars == 20  # Unique stargazers, not a sum across signals
         assert len(report.signals) > 0
-        assert report.risk_level in ("low", "medium", "high", "critical")
+        assert report.assessment_status == "partial"
+        assert report.risk_level == "unknown"
 
 
 # ============================================================
