@@ -861,6 +861,10 @@ class TestEdgeCases:
 
     def test_client_no_auth(self, monkeypatch):
         """Test client without authentication."""
+        from dev_trust.config import settings
+
+        monkeypatch.setattr(settings, "github_token", None)
+        monkeypatch.delenv("GITHUB_TOKEN", raising=False)
         client = GitHubClient(token=None)
         assert client.is_authenticated is False
 
