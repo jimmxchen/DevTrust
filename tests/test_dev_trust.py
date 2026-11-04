@@ -1004,8 +1004,10 @@ class TestEdgeCases:
             analyzer = DevTrustAnalyzer(github_client=client)
             report = analyzer.analyze_repo("test", "empty")
 
-            assert report.trust_score == 1.0
-            assert report.fake_star_percentage == 0.0
+            assert report.trust_score is None
+            assert report.fake_star_percentage is None
+            assert report.assessment_status == "no_stars"
+            assert report.risk_level == "unknown"
             assert report.analyzed_stars == 0
         finally:
             _settings.cache_dir = original_cache_dir
